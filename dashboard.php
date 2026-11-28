@@ -1,0 +1,40 @@
+<?php
+session_start([
+    "use_strict_mode"=>1,
+    "cookie_httponly"=>1,
+    "cookie_samesite"=>"lax",
+    "cookie_secure"=>0
+]);
+if(!isset($_SESSION["user_id"])){
+    // موقع الجلسة الحالية
+    header("Location:login.html");
+    exit;
+}
+//ندخل بيانات الجلسة داخل متغيرات بهذي الصفحة عشان نقدر نطبعهم ونتعامل معاهم
+$userid=$_SESSION["user_id"];
+$fullname=$_SESSION["fullname"];
+$role=$_SESSION["role"];
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>studentdb Dashboard</title>
+</head>
+<body>
+    <h1>Studentdb Dashboard</h1>
+    <h2>
+        welcome
+        <?php echo htmlspecialchars($fullname,ENT_QUOTES,"UTF-8");?>
+    </h2>
+    <p>
+        UserID:
+        <?php echo (int)$userid;?>
+    </p>
+    <p>
+        Role:
+        <?php echo htmlspecialchars($role,ENT_QUOTES,"UTF-8");?>
+    </p>
+</body>
+</html>
