@@ -27,16 +27,19 @@ try {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student-Studenthub</title>
+    <meta name="theme-color" content="#5b5ce2">
+    <title>Students | StudentHub</title>
+    <link rel="stylesheet" href="./assets/style.css">
 </head>
 
 <body>
     <h1>Steudent list</h1>
     <a href="./dashboard.php">Back to black</a>
-    <p> total Student:
+    <p> Total Students:
         <?php echo count($student); ?>
     </p>
-    <table border="1" cellpadding="10">
+    <div class="page-header"></div>
+    <table>
         <thead>
             <tr>
                 <th>ID</th>
@@ -69,45 +72,25 @@ try {
                         </td>
                         <td>
                             <?php echo htmlspecialchars($s["DepartmentName"], ENT_QUOTES, "UTF-8"); ?>
-                        <td>
+                        </td>
+                        <td class="actions-cell">
                             <?php if (($_SESSION["role"] ?? "") === "Admin") { ?>
-                        <td>
-
-                            <?php if (($_SESSION["role"] ?? "") === "Admin") { ?>
-
-                                <a href="edit_student.php?id=<?php echo (int)$s["StudentID"]; ?>">
-                                    Edit
-                                </a>
-
+                                <a href="edit_student.php?id=<?php echo (int)$s["StudentID"]; ?>">Edit</a>
                                 <form action="delete_student.php" method="POST"
                                     onsubmit="return confirm('Are you sure you want to delete this student?');">
-
-                                    <input type="hidden" name="id"
-                                        value="<?php echo (int)$s["StudentID"]; ?>">
-
+                                    <input type="hidden" name="id" value="<?php echo (int)$s["StudentID"]; ?>">
                                     <input type="hidden" name="csrf_token"
                                         value="<?php echo htmlspecialchars($_SESSION["csrf_token"], ENT_QUOTES, "UTF-8"); ?>">
-
                                     <button type="submit">Delete</button>
-
                                 </form>
-
                             <?php } ?>
-
                         </td>
-                        <!-- <a href="edit_student.php?id=<?php echo (int)$s["StudentID"]; ?>">
-                                    Edit -->
-                        </a>
-
-                    <?php } ?>
-                    </td>
-                    </td>
                     </tr>
                 <?php }  ?>
             <?php } ?>
         </tbody>
     </table>
-
+    <script src="./assets/app.js" defer></script>
 </body>
 
 </html>

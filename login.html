@@ -3,21 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>login</title>
+    <meta name="theme-color" content="#5b5ce2">
+    <title>Login | StudentHub</title>
+    <link rel="stylesheet" href="./assets/style.css">
 </head>
 <body>
-    <h1>login Account</h1>
+    <h1>Login Account</h1>
     <form action="login.php" method="post">
         <label for="email">Email</label>
-        <input type="email" name="Email" id="Email" required>
-        <br><br>
-        <label for="password">password</label>
+        <input type="email" name="Email" id="email" autocomplete="email" required>
+        <label for="password">Password</label>
         <input type="password" name="password" id="password" required>
-        <button type="submit">login</button>
+        <button type="submit">Login</button>
         <p>
-            dont have an account?
-            <a href="./register.html">Reigster</a>
+            Don't have an account?
+            <a href="./register.html">Register</a>
         </p>
     </form>
+    <script src="./assets/app.js" defer></script>
 </body>
 </html>

@@ -38,7 +38,10 @@ try {
 
 <head>
     <meta charset="UTF-8">
-    <title>Add Student</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#5b5ce2">
+    <title>Add Student | StudentHub</title>
+    <link rel="stylesheet" href="./assets/style.css">
 </head>
 
 <body>
@@ -98,7 +101,7 @@ try {
     <br>
 
     <a href="students.php">Back to Students</a>
-
+    <script src="./assets/app.js" defer></script>
 </body>
 
 </html>

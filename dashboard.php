@@ -23,7 +23,9 @@ $role = $_SESSION["role"];
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>studentdb Dashboard</title>
+    <meta name="theme-color" content="#5b5ce2">
+    <title>Dashboard | StudentHub</title>
+    <link rel="stylesheet" href="./assets/style.css">
 </head>
 
 <body>
@@ -46,6 +48,7 @@ $role = $_SESSION["role"];
     <form action="logout.php" method="POST">
         <button type="submit"> login out</button>
     </form>
+    <script src="./assets/app.js" defer></script>
 </body>
 
 </html>

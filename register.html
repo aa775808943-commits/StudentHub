@@ -3,21 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>login</title>
+    <meta name="theme-color" content="#5b5ce2">
+    <title>Create Account | StudentHub</title>
+    <link rel="stylesheet" href="./assets/style.css">
 </head>
 <body>
-    <h1>Create Acounnt</h1>
+    <h1>Create Account</h1>
     <form action="register.php" method="POST">
-        <label for="">Full Name</label>
-        <input type="text" name="fullname" required>
-        <br><br>
-        <label for="">Email</label>
-        <input type="email" name="email" required>
-        <br><br>
-        <label for="">Passowrd</label>
-        <input type="password" name="password" required>
-        <br><br>
+        <label for="fullname">Full Name</label>
+        <input type="text" name="fullname" id="fullname" autocomplete="name" required>
+        <label for="email">Email</label>
+        <input type="email" name="email" id="email" autocomplete="email" required>
+        <label for="password">Password</label>
+        <input type="password" name="password" id="password" minlength="12" autocomplete="new-password" required>
         <button type="submit">Create</button>
     </form>
+    <script src="./assets/app.js" defer></script>
 </body>
 </html>
